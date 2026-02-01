@@ -1,0 +1,555 @@
+/* ================================
+   ANIMACIONES CSS
+   Estilos para scroll reveal, parallax, y efectos varios
+   ================================ */
+
+/* ===== SCROLL REVEAL - ESTADOS BASE ===== */
+
+/**
+ * Estado inicial: elementos invisibles antes de revelar
+ * .hidden = clase que se añade al inicio
+ * .revealed = clase que se añade cuando el elemento entra al viewport
+ */
+
+/* Estado invisible (antes de entrar al viewport) */
+.scroll-reveal.hidden {
+  /* Elemento completamente invisible */
+  opacity: 0;
+  
+  /* Desplazado 50px hacia abajo */
+  transform: translateY(50px);
+  
+  /* Transición suave cuando se revele */
+  /* opacity y transform cambiarán gradualmente en 0.8 segundos */
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Estado visible (cuando entra al viewport) */
+.scroll-reveal.revealed {
+  /* Completamente visible */
+  opacity: 1;
+  
+  /* En su posición original */
+  transform: translateY(0);
+  
+  /* El delay puede ser custom por elemento usando --reveal-delay */
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* ===== VARIANTES DE ANIMACIÓN ===== */
+
+/**
+ * Diferentes direcciones desde donde pueden aparecer los elementos
+ * Usa estas clases junto con .scroll-reveal
+ */
+
+/* Aparecer desde la izquierda */
+.scroll-reveal.from-left.hidden {
+  /* opacity: 0 ya viene de .hidden */
+  transform: translateX(-50px);
+}
+
+.scroll-reveal.from-left.revealed {
+  transform: translateX(0);
+}
+
+/* Aparecer desde la derecha */
+.scroll-reveal.from-right.hidden {
+  transform: translateX(50px);
+}
+
+.scroll-reveal.from-right.revealed {
+  transform: translateX(0);
+}
+
+/* Aparecer desde arriba */
+.scroll-reveal.from-top.hidden {
+  transform: translateY(-50px);
+}
+
+.scroll-reveal.from-top.revealed {
+  transform: translateY(0);
+}
+
+/* Aparecer con zoom (escala) */
+.scroll-reveal.scale.hidden {
+  /* Empieza más pequeño (90% del tamaño normal) */
+  transform: scale(0.9);
+}
+
+.scroll-reveal.scale.revealed {
+  /* Vuelve a tamaño normal */
+  transform: scale(1);
+}
+
+/* Aparecer con rotación */
+.scroll-reveal.rotate.hidden {
+  /* Rotado -10 grados */
+  transform: rotate(-10deg);
+}
+
+.scroll-reveal.rotate.revealed {
+  /* Vuelve a rotación normal */
+  transform: rotate(0deg);
+}
+
+/* ===== VELOCIDADES DE ANIMACIÓN ===== */
+
+/**
+ * Clases para controlar qué tan rápido aparece el elemento
+ */
+
+/* Animación lenta (1.2 segundos) */
+.scroll-reveal.slow {
+  transition-duration: 1.2s;
+}
+
+/* Animación rápida (0.4 segundos) */
+.scroll-reveal.fast {
+  transition-duration: 0.4s;
+}
+
+/* ===== ANIMACIONES DE UTILIDAD ===== */
+
+/**
+ * Animaciones predefinidas que puedes usar con clases
+ */
+
+/* Fade in (aparecer suavemente) */
+@keyframes fadeIn {
+  /* Desde: invisible */
+  from {
+    opacity: 0;
+  }
+  /* Hasta: visible */
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade in desde abajo */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade in desde arriba */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade in desde la izquierda */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Fade in desde la derecha */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Escala (zoom in) */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Pulso (efecto de latido) */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Rebote suave */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Shake (sacudir) - útil para errores */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+/* Girar */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Shimmer (brillo que pasa) - útil para loading */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* ===== CLASES DE UTILIDAD PARA ANIMACIONES ===== */
+
+/**
+ * Aplica estas clases directamente a elementos para animarlos
+ */
+
+/* Aplicar animación fadeIn */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Aplicar animación fadeInUp */
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Aplicar animación fadeInDown */
+.fade-in-down {
+  animation: fadeInDown 0.6s ease-out;
+}
+
+/* Aplicar animación fadeInLeft */
+.fade-in-left {
+  animation: fadeInLeft 0.6s ease-out;
+}
+
+/* Aplicar animación fadeInRight */
+.fade-in-right {
+  animation: fadeInRight 0.6s ease-out;
+}
+
+/* Aplicar animación scaleIn */
+.scale-in {
+  animation: scaleIn 0.6s ease-out;
+}
+
+/* ===== DELAYS PARA ANIMACIONES ESCALONADAS ===== */
+
+/**
+ * Usa estas clases para retrasar animaciones
+ * Útil cuando quieres que varios elementos aparezcan uno tras otro
+ */
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+.delay-6 { animation-delay: 0.6s; }
+.delay-7 { animation-delay: 0.7s; }
+.delay-8 { animation-delay: 0.8s; }
+
+/* ===== ANIMACIONES DEL NAVBAR ===== */
+
+/**
+ * Navbar con efecto al hacer scroll
+ */
+
+/* Navbar normal (al inicio de la página) */
+.navbar {
+  /* Transición suave de todas las propiedades */
+  transition: all 0.3s ease;
+}
+
+/* Navbar cuando se ha hecho scroll */
+.navbar.scrolled {
+  /* Fondo semi-transparente con blur (efecto glassmorphism) */
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  
+  /* Sombra más pronunciada */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== ANIMACIÓN DEL MENÚ HAMBURGUESA ===== */
+
+/**
+ * Transformación de las 3 líneas en una X
+ */
+
+/* Estado normal (3 líneas horizontales) */
+.navbar-toggle span {
+  /* Transición suave de transformación */
+  transition: all 0.3s ease;
+}
+
+/* Cuando el menú está activo (se convierte en X) */
+/* Primera línea: rota 45° y se mueve */
+.navbar-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(7px, 7px);
+}
+
+/* Segunda línea: se vuelve invisible */
+.navbar-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+/* Tercera línea: rota -45° y se mueve */
+.navbar-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* ===== TRANSICIONES SUAVES PARA ELEMENTOS INTERACTIVOS ===== */
+
+/**
+ * Todos los elementos interactivos tendrán transiciones suaves
+ */
+
+/* Todos los links */
+a {
+  transition: all 0.15s ease;
+}
+
+/* Todos los botones */
+.btn {
+  transition: all 0.3s ease;
+}
+
+/* Cards */
+.card,
+.service-card,
+.package-card,
+.target-card {
+  transition: all 0.3s ease;
+}
+
+/* ===== LOADING SPINNER ===== */
+
+/**
+ * Spinner de carga (círculo que gira)
+ * Útil para formularios o carga de contenido
+ */
+
+.spinner {
+  /* Mostrar como bloque en línea */
+  display: inline-block;
+  
+  /* Tamaño del spinner */
+  width: 20px;
+  height: 20px;
+  
+  /* Borde gris semi-transparente */
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  
+  /* Solo el borde superior es blanco (crea el efecto de girar) */
+  border-top-color: var(--color-white);
+  
+  /* Círculo perfecto */
+  border-radius: 50%;
+  
+  /* Animación de rotación infinita */
+  animation: spin 0.6s linear infinite;
+}
+
+/* Animación de girar para el spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== ANIMACIONES DE HOVER ===== */
+
+/**
+ * Efectos cuando pasas el mouse sobre elementos
+ */
+
+/* Botones se levantan al hacer hover */
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Botones se hunden al hacer click */
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Cards se levantan al hacer hover */
+.service-card:hover,
+.package-card:hover,
+.target-card:hover {
+  transform: translateY(-8px);
+}
+
+/* ===== SKELETON LOADING ===== */
+
+/**
+ * Efecto de carga tipo "skeleton"
+ * Muestra un placeholder animado mientras carga el contenido real
+ */
+
+.skeleton {
+  /* Gradiente que se mueve creando efecto de brillo */
+  background: linear-gradient(
+    90deg,
+    var(--color-gray-200) 0%,
+    var(--color-gray-300) 50%,
+    var(--color-gray-200) 100%
+  );
+  
+  /* Tamaño grande para que la animación se vea */
+  background-size: 1000px 100%;
+  
+  /* Animación de shimmer (brillo que pasa) */
+  animation: shimmer 2s infinite;
+}
+
+/* ===== PARALLAX ===== */
+
+/**
+ * Elementos con parallax se moverán a diferente velocidad
+ * El JS maneja el movimiento, aquí solo preparamos el elemento
+ */
+
+[data-parallax] {
+  /* will-change le dice al navegador que este elemento cambiará */
+  /* Esto optimiza el rendering */
+  will-change: transform;
+}
+
+/* ===== TYPING CURSOR ===== */
+
+/**
+ * Cursor parpadeante para efecto de typing
+ */
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor {
+  /* Línea vertical que parpadea */
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: currentColor;
+  margin-left: 2px;
+  animation: blink 1s infinite;
+}
+
+/* ===== PREFERENCIA DE MOVIMIENTO REDUCIDO ===== */
+
+/**
+ * Respeta la configuración de accesibilidad del usuario
+ * Si el usuario prefiere menos movimiento, reducimos animaciones
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Todas las animaciones y transiciones se vuelven instantáneas */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  /* Scroll reveal aparece inmediatamente */
+  .scroll-reveal.hidden {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== ANIMACIONES ESPECÍFICAS DE SECCIONES ===== */
+
+/**
+ * Animaciones custom para secciones específicas del sitio
+ */
+
+/* Hero: el título aparece con efecto especial */
+.hero-title {
+  /* Empieza invisible */
+  opacity: 0;
+  
+  /* Animación de aparición */
+  animation: fadeInDown 1s ease-out 0.2s forwards;
+}
+
+/* Hero: el subtítulo aparece después del título */
+.hero-subtitle {
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 0.4s forwards;
+}
+
+/* Hero: los botones aparecen al final */
+.hero-cta {
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 0.6s forwards;
+}
+
+/* Stats del hero con delay */
+.hero-stats {
+  opacity: 0;
+  animation: fadeIn 1s ease-out 0.8s forwards;
+}
+
+/* ===== EFECTOS DE PÁGINA CARGANDO ===== */
+
+/**
+ * Opcional: fade in de toda la página al cargar
+ */
+
+/*
+body {
+  animation: fadeIn 0.5s ease-out;
+}
+*/

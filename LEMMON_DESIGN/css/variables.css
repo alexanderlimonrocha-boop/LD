@@ -1,0 +1,173 @@
+/* ================================
+   VARIABLES CSS
+   Colores, fuentes y valores reutilizables
+   ================================ */
+
+:root {
+  /* ===== COLORES PRINCIPALES ===== */
+  
+  /* Color principal - Amarillo limón */
+  --color-primary: #FFD700;
+  --color-primary-dark: #E6C200;
+  --color-primary-light: #FFED4E;
+  
+  /* Colores secundarios */
+  --color-secondary: #2C3E50;
+  --color-secondary-light: #34495E;
+  
+  /* Colores de acento */
+  --color-accent: #27AE60;
+  --color-accent-dark: #229954;
+  
+  /* Colores neutros */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-gray-100: #F8F9FA;
+  --color-gray-200: #E9ECEF;
+  --color-gray-300: #DEE2E6;
+  --color-gray-400: #CED4DA;
+  --color-gray-500: #ADB5BD;
+  --color-gray-600: #6C757D;
+  --color-gray-700: #495057;
+  --color-gray-800: #343A40;
+  --color-gray-900: #212529;
+  
+  /* Colores de paquetes */
+  --color-package-green: #27AE60;
+  --color-package-blue: #3498DB;
+  --color-package-orange: #E67E22;
+  --color-package-red: #E74C3C;
+  
+  /* Colores de estado */
+  --color-success: #27AE60;
+  --color-error: #E74C3C;
+  --color-warning: #F39C12;
+  --color-info: #3498DB;
+  
+  /* ===== TIPOGRAFÍA ===== */
+  
+  --font-primary: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  
+  /* Tamaños de fuente */
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.25rem;     /* 20px */
+  --font-size-2xl: 1.5rem;     /* 24px */
+  --font-size-3xl: 1.875rem;   /* 30px */
+  --font-size-4xl: 2.25rem;    /* 36px */
+  --font-size-5xl: 3rem;       /* 48px */
+  --font-size-6xl: 3.75rem;    /* 60px */
+  
+  /* Pesos de fuente */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Altura de línea */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  
+  /* ===== ESPACIADO ===== */
+  
+  --spacing-xs: 0.25rem;    /* 4px */
+  --spacing-sm: 0.5rem;     /* 8px */
+  --spacing-md: 1rem;       /* 16px */
+  --spacing-lg: 1.5rem;     /* 24px */
+  --spacing-xl: 2rem;       /* 32px */
+  --spacing-2xl: 3rem;      /* 48px */
+  --spacing-3xl: 4rem;      /* 64px */
+  --spacing-4xl: 6rem;      /* 96px */
+  --spacing-5xl: 8rem;      /* 128px */
+  
+  /* ===== BORDES ===== */
+  
+  --border-radius-sm: 0.25rem;   /* 4px */
+  --border-radius-md: 0.5rem;    /* 8px */
+  --border-radius-lg: 0.75rem;   /* 12px    0.75 */
+  --border-radius-xl: 1rem;      /* 16px */
+  --border-radius-2xl: 1.5rem;   /* 24px */
+  --border-radius-full: 9999px;
+  
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  --border-width-thick: 4px;
+  
+  /* ===== SOMBRAS ===== */
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  
+  /* Sombras con color */
+  --shadow-primary: 0 10px 30px rgba(255, 215, 0, 0.3);
+  --shadow-success: 0 10px 30px rgba(39, 174, 96, 0.3);
+  
+  /* ===== TRANSICIONES ===== */
+  
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+  
+  /* ===== Z-INDEX ===== */
+  
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  
+  /* ===== BREAKPOINTS (para referencias en JS) ===== */
+  
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  
+  /* ===== CONTENEDOR ===== */
+  
+  --container-max-width: 1280px;
+  --container-padding: var(--spacing-lg);
+  
+  /* ===== NAVBAR ===== */
+  
+  --navbar-height: 70px;
+  --navbar-bg: var(--color-white);
+  --navbar-shadow: var(--shadow-md);
+  
+  /* ===== OTROS ===== */
+  
+  --header-height: 600px;
+  --section-padding: var(--spacing-4xl);
+}
+
+/* ===== MEDIA QUERIES PARA AJUSTES RESPONSIVOS ===== */
+
+/* Tablets y menores */
+@media (max-width: 1024px) {
+  :root {
+    --font-size-5xl: 2.5rem;    /* 40px */
+    --font-size-6xl: 3rem;      /* 48px */
+    --section-padding: var(--spacing-3xl);
+  }
+}
+
+/* Móviles */
+@media (max-width: 768px) {
+  :root {
+    --font-size-4xl: 1.875rem;  /* 30px */
+    --font-size-5xl: 2rem;      /* 32px */
+    --font-size-6xl: 2.25rem;   /* 36px */
+    --section-padding: var(--spacing-2xl);
+    --container-padding: var(--spacing-md);
+  }
+}

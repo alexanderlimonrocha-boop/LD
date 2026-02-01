@@ -1,0 +1,387 @@
+/* ================================
+   FONDO TECH CYBERPUNK ANIMADO
+   Grid neón con partículas y efectos
+   ================================ */
+
+/* ===== FONDO BASE ===== */
+
+body {
+  /* Fondo oscuro base */
+  background-color: #0a0e27;
+  
+  /* Importante: mantener position relative para el fondo */
+  position: relative;
+  
+  /* Aseguramos que el contenido esté encima */
+  z-index: 1;
+}
+
+/* ===== CONTENEDOR DEL FONDO ANIMADO ===== */
+
+/**
+ * Este div contiene todos los efectos de fondo
+ * Va detrás de todo el contenido
+ */
+body::before {
+  /* Creamos un pseudo-elemento que cubre toda la pantalla */
+  content: '';
+  
+  /* Posición fija para que se mantenga al hacer scroll */
+  position: fixed;
+  
+  /* Cubre toda la pantalla */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* Va hasta atrás de todo */
+  z-index: -1;
+  
+  /* Gradiente base de fondo */
+  background: 
+    /* Gradiente radial desde el centro */
+    radial-gradient(
+      ellipse at center,
+      rgba(157, 0, 255, 0.15) 0%,    /* Púrpura neón en el centro */
+      rgba(0, 240, 255, 0.08) 40%,    /* Azul neón */
+      rgba(10, 14, 39, 1) 100%        /* Azul oscuro en los bordes */
+    );
+  
+  /* Permitir que otros elementos se vean encima */
+  pointer-events: none;
+}
+
+/* ===== GRID ANIMADO ===== */
+
+/**
+ * Grid de líneas neón que pulsan
+ */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  
+  /* Patrón de grid usando gradientes lineales */
+  background-image: 
+    /* Líneas verticales */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 49px,
+      rgba(0, 240, 255, 0.1) 49px,   /* Línea azul neón */
+      rgba(0, 240, 255, 0.1) 50px,
+      transparent 50px
+    ),
+    /* Líneas horizontales */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 49px,
+      rgba(157, 0, 255, 0.08) 49px,  /* Línea púrpura neón */
+      rgba(157, 0, 255, 0.08) 50px,
+      transparent 50px
+    );
+  
+  /* Tamaño del patrón */
+  background-size: 50px 50px;
+  
+  /* Animación de pulso */
+  animation: gridPulse 4s ease-in-out infinite;
+  
+  pointer-events: none;
+}
+
+/* Animación de pulso del grid */
+@keyframes gridPulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ===== PARTÍCULAS FLOTANTES ===== */
+
+/**
+ * Canvas para partículas animadas
+ * Este lo añadiremos con JavaScript
+ */
+#techBackground {
+  /* Posición fija, cubre toda la pantalla */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* Va detrás de todo */
+  z-index: -1;
+  
+  /* No interfiere con clicks */
+  pointer-events: none;
+}
+
+/* ===== EFECTO DE ESCANEO ===== */
+
+/**
+ * Línea de escaneo que baja lentamente
+ * Efecto muy cyberpunk
+ */
+.scan-line {
+  /* Posición fija */
+  position: fixed;
+  
+  /* Línea delgada que cubre todo el ancho */
+  left: 0;
+  width: 100%;
+  height: 2px;
+  
+  /* Color neón con glow */
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.8) 50%,
+    transparent 100%
+  );
+  
+  /* Sombra neón para el glow */
+  box-shadow: 
+    0 0 20px rgba(0, 240, 255, 0.8),
+    0 0 40px rgba(0, 240, 255, 0.4);
+  
+  /* Va encima del grid pero detrás del contenido */
+  z-index: 0;
+  
+  /* No interfiere con clicks */
+  pointer-events: none;
+  
+  /* Animación de bajar */
+  animation: scan 8s linear infinite;
+}
+
+/* Animación de escaneo */
+@keyframes scan {
+  from {
+    top: -2px;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+/* ===== RESPLANDOR NEÓN EN LOS BORDES ===== */
+
+/**
+ * Glow sutil en los bordes de la pantalla
+ */
+.edge-glow {
+  /* Posición fija */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* Va detrás de todo */
+  z-index: -1;
+  
+  /* Gradiente radial desde los bordes */
+  background: 
+    radial-gradient(
+      circle at top left,
+      rgba(157, 0, 255, 0.2) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(0, 240, 255, 0.2) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(0, 240, 255, 0.2) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(157, 0, 255, 0.2) 0%,
+      transparent 50%
+    );
+  
+  /* No interfiere con clicks */
+  pointer-events: none;
+  
+  /* Pulso suave */
+  animation: edgePulse 6s ease-in-out infinite alternate;
+}
+
+/* Animación de pulso en los bordes */
+@keyframes edgePulse {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+/* ===== AJUSTES PARA QUE EL CONTENIDO SE VEA BIEN ===== */
+
+/**
+ * Todas las secciones necesitan un fondo semi-transparente
+ * para que el texto sea legible sobre el fondo animado
+ */
+
+/* Secciones con fondo blanco original */
+
+.about,
+.packages,
+.contact {
+  /* Fondo blanco con un poco de transparencia */
+  background: rgb(255, 255, 255);
+  
+  /* Opcional: backdrop blur para efecto glassmorphism */
+  backdrop-filter: blur(10px);
+  
+  /* Posición relativa para que esté encima del fondo */
+  position: relative;
+  z-index: 1;
+}
+
+/* Secciones con fondo gris */
+.services,
+.target {
+  /* Fondo gris con transparencia */
+  background: rgb(180, 180, 180);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
+}
+
+/* Navbar con efecto glassmorphism */
+.navbar {
+  /* Fondo blanco semi-transparente */
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(0px);
+}
+
+/* Footer oscuro con contraste */
+.footer {
+  /* Mantener el fondo oscuro pero un poco transparente */
+  background: rgba(44, 62, 80, 0);
+  backdrop-filter: blur(10px);
+}
+
+/* ===== EFECTOS ADICIONALES ===== */
+
+/**
+ * Líneas de luz que cruzan ocasionalmente
+ */
+/*@keyframes lightBeam {
+  0% {
+    transform: translateX(-100%) rotate(-45deg);
+    opacity: 1;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateX(200%) rotate(-45deg);
+    opacity: 0;
+  }
+}*/
+
+.light-beam {
+  /* Posición fija */
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 2px;
+  
+  /* Color neón */
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 0, 255, 0.6) 50%,
+    transparent 100%
+  );
+  
+  /* Sombra neón */
+  box-shadow: 
+    0 0 20px rgba(255, 0, 255, 0.8),
+    0 0 40px rgba(255, 0, 255, 0.4);
+  
+  /* Z-index bajo */
+  z-index: 1;
+  
+  /* No interfiere con clicks */
+  pointer-events: none;
+  
+  /* Animación que se repite */
+  animation: lightBeam 15s linear infinite;
+}
+
+/* Segunda línea con delay 
+.light-beam:nth-child(2) {
+  animation-delay: 7.5s;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.6) 50%,
+    transparent 100%
+  );
+  box-shadow: 
+    0 0 20px rgba(0, 240, 255, 0.8),
+    0 0 40px rgba(0, 240, 255, 0.4);
+}*/
+
+/* ===== RESPONSIVE ===== */
+
+/**
+ * En móviles reducimos los efectos para mejorar performance
+ */
+@media (max-width: 768px) {
+  /* Grid más simple */
+  body::after {
+    background-size: 100px 100px;
+    opacity: 0.3;
+  }
+  
+  /* Menos glow en los bordes */
+  .edge-glow {
+    opacity: 0.5;
+  }
+  
+  /* Desactivar líneas de luz en móvil */
+  .light-beam {
+    display: none;
+  }
+}
+
+/* ===== MODO DE BAJO MOVIMIENTO ===== */
+
+/**
+ * Respeta la preferencia del usuario de reducir movimiento
+ */
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .scan-line,
+  .edge-glow,
+  .light-beam {
+    animation: none;
+  }
+  
+  #techBackground {
+    display: none;
+  }
+}
